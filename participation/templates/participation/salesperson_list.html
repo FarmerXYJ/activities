@@ -1,0 +1,28 @@
+{% extends "participation/base.html" %}
+{% block title %}所有参与活动业务员 - 活动情况{% endblock %}
+{% block header %}所有参与活动业务员{% endblock %}
+
+{% block content %}
+<div class="toolbar">
+    <a href="{% url 'participation:salesperson_create' %}" class="btn">+ 新增业务员</a>
+</div>
+<table>
+    <thead>
+        <tr><th>姓名</th><th>电话</th><th>类别</th><th>性别</th><th>状态</th><th>操作</th></tr>
+    </thead>
+    <tbody>
+        {% for sp in salespersons %}
+        <tr>
+            <td>{{ sp.name }}</td>
+            <td>{{ sp.phone }}</td>
+            <td>{{ sp.get_catalog_display }}</td>
+            <td>{{ sp.get_sex_display }}</td>
+            <td>{{ sp.get_status_display }}</td>
+            <td><a href="{% url 'participation:salesperson_update' sp.pk %}">修改</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6">暂无业务员</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "participation/base.html" %}
+{% block title %}所有活动 - 活动情况{% endblock %}
+{% block header %}所有活动{% endblock %}
+
+{% block content %}
+<div class="toolbar">
+    <a href="{% url 'participation:activity_create' %}" class="btn">+ 新增活动</a>
+</div>
+<table>
+    <thead>
+        <tr>
+            <th>ID</th><th>活动编号</th><th>活动名称</th><th>开始日期</th>
+            <th>结束日期</th><th>关联员工</th><th>分公司</th><th>操作</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for activity in activities %}
+        <tr>
+            <td>{{ activity.id }}</td>
+            <td>{{ activity.activity_number }}</td>
+            <td>{{ activity.activity_name }}</td>
+            <td>{{ activity.start_date }}</td>
+            <td>{{ activity.end_date }}</td>
+            <td>{{ activity.relative_employee }}</td>
+            <td>{{ activity.branch_company }}</td>
+            <td><a href="{% url 'participation:activity_update' activity.id %}">修改</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="8">暂无活动</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

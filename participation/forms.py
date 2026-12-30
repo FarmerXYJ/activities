@@ -1,5 +1,5 @@
 from django import forms
-from .models import Salesperson
+from .models import Salesperson,Activity
 
 
 class SalespersonForm(forms.ModelForm):
@@ -18,4 +18,25 @@ class SalespersonForm(forms.ModelForm):
         widgets = {
             'name': forms.TextInput(attrs={'placeholder': '请输入姓名', 'autofocus': True}),
             'phone': forms.TextInput(attrs={'placeholder': '请输入手机号'}),
+        }
+
+class ActivityForm(forms.ModelForm):
+    """新增/修改活动表单"""
+
+    class Meta:
+        model = Activity
+        fields = ['activity_number', 'activity_name', 'start_date', 'end_date', 'relative_employee','branch_company']
+        labels = {
+            'activity_number':'活动编号', 
+            'activity_name':'活动名称', 
+            'start_date':'开始日期', 
+            'end_date':'结束日期', 
+            'relative_employee':'关联业务员',
+            'branch_company':'分公司'
+        }
+        widgets = {
+            'activity_number': forms.TextInput(attrs={'placeholder': '如 A2026001'}),
+            'activity_name': forms.TextInput(attrs={'placeholder': '请输入活动名称'}),
+            'start_date': forms.DateInput(attrs={'type': 'date'}),   # 浏览器日期选择器
+            'end_date': forms.DateInput(attrs={'type': 'date'}),
         }

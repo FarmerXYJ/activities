@@ -32,7 +32,7 @@ class Salesperson(models.Model):
         return self.name
 
 class Activity(models.Model):
-    activity_number=models.CharField('活动编号',max_length=50,primary_key=True)
+    activity_number=models.CharField('活动编号',max_length=50)
     activity_name=models.CharField('活动名称',max_length=50)
     start_date=models.DateField('开始日期')
     end_date=models.DateField('结束日期')
