@@ -1,0 +1,24 @@
+{% extends "participation/base.html" %}
+{% block title %}导入业务员 - 活动情况{% endblock %}
+{% block header %}从 Excel 导入业务员{% endblock %}
+
+{% block content %}
+<div class="card">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="form-row">
+            <label>{{ form.file.label }}</label>
+            {{ form.file }}
+            {% for error in form.file.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+        </div>
+        <p style="color:#888;font-size:13px;line-height:1.6;">
+            第一行必须是表头，需包含：<b>姓名、电话、类别、状态、性别</b>。<br>
+            类别填「公司业务员 / 经销商业务员」，状态填「启用 / 停用」，性别填「男 / 女」。
+        </p>
+        <div class="form-actions">
+            <button type="submit" class="btn">开始导入</button>
+            <a href="{% url 'participation:salesperson_list' %}" class="btn btn-secondary">返回</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

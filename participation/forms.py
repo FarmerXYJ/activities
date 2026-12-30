@@ -20,6 +20,19 @@ class SalespersonForm(forms.ModelForm):
             'phone': forms.TextInput(attrs={'placeholder': '请输入手机号'}),
         }
 
+class SalespersonImportForm(forms.Form):
+    """从 Excel 导入业务员"""
+    file = forms.FileField(label='Excel 文件 (.xlsx)')
+
+    def clean_file(self):
+        f = self.cleaned_data['file']
+        if not f.name.lower().endswith('.xlsx'):
+            raise forms.ValidationError('请上传 .xlsx 文件')
+        return f
+
+
+
+
 class ActivityForm(forms.ModelForm):
     """新增/修改活动表单"""
 
