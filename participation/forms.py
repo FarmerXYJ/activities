@@ -1,5 +1,5 @@
 from django import forms
-from .models import Salesperson,Activity
+from .models import Salesperson,Activity,Join
 
 
 class SalespersonForm(forms.ModelForm):
@@ -40,3 +40,24 @@ class ActivityForm(forms.ModelForm):
             'start_date': forms.DateInput(attrs={'type': 'date'}),   # 浏览器日期选择器
             'end_date': forms.DateInput(attrs={'type': 'date'}),
         }
+
+class JoinForm(forms.ModelForm):
+    """新增/修改参与记录表单"""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['salesperson'].queryset = Salesperson.objects.filter(status=True)
+
+    class Meta:
+        model = Join
+        fields = ['salesperson', 'activity', 'customer_name', 'customer_num']
+        labels = {
+            'salesperson': '业务员',
+            'activity': '活动',
+            'customer_name': '客户名称',
+            'customer_num': '客户编号',
+        }
+
+
+
+

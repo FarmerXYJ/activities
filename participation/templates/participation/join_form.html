@@ -1,0 +1,18 @@
+{% extends "participation/base.html" %}
+{% block title %}新增参与 - 活动情况{% endblock %}
+{% block header %}新增参与{% endblock %}
+
+{% block content %}
+<form method="post" novalidate>
+    {% csrf_token %}
+    {% for field in form %}
+    <div class="form-row">
+        <label>{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+        {{ field }}
+        {% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+    </div>
+    {% endfor %}
+    <button type="submit" class="btn">保存</button>
+    <a href="{% url 'participation:join_list' %}" class="btn btn-secondary">取消</a>
+</form>
+{% endblock %}

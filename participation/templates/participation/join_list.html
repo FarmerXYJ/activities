@@ -1,0 +1,26 @@
+{% extends "participation/base.html" %}
+{% block title %}参与记录 - 活动情况{% endblock %}
+{% block header %}参与记录{% endblock %}
+
+{% block content %}
+<div class="toolbar">
+    <a href="{% url 'participation:join_create' %}" class="btn">+ 新增参与</a>
+</div>
+<table>
+    <thead>
+        <tr><th>业务员</th><th>活动</th><th>客户名称</th><th>客户编号</th></tr>
+    </thead>
+    <tbody>
+        {% for j in joins %}
+        <tr>
+            <td>{{ j.salesperson.name }}</td>
+            <td>{{ j.activity.activity_number }} - {{ j.activity.activity_name }}</td>
+            <td>{{ j.customer_name }}</td>
+            <td>{{ j.customer_num }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">暂无参与记录</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
