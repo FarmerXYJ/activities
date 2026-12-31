@@ -1,17 +1,16 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
-
+from django.db.models import ProtectedError
 from .models import Salesperson, Activity, Join
 from .forms import SalespersonForm,ActivityForm,JoinForm, SalespersonImportForm
 import openpyxl
 
-def activity_list(request):
-    activities = Activity.objects.all().order_by('-id')     # 查全部活动
-    return render(request, 'participation/activity_list.html', {'activities': activities})                # 传给模板
-
 
 # 其余 6 个先给占位，之后再逐步实现
-def salesperson_list(request):       return render(request, 'participation/base.html')
+def salesperson_list(request):
+    salespersons = Salesperson.objects.all().order_by('name')     # 查全部活动
+    return render(request, 'participation/salesperson_list.html', {'salespersons': salespersons})    
+
 def salesperson_create(request):
     if request.method=='POST':
         form=SalespersonForm(request.POST)
@@ -22,18 +21,6 @@ def salesperson_create(request):
     else:
         form=SalespersonForm()
     return render(request,'participation/salesperson_form.html',{'form': form})
-
-
-def activity_create(request):
-    if request.method=='POST':
-        form=ActivityForm(request.POST)
-        if form.is_valid():
-            form.save()
-            messages.success(request,'活动添加成功')
-            return redirect('participation:activity_list')
-    else:
-        form=ActivityForm()
-    return render(request,'participation/activity_form.html',{'form': form})
 
 def salesperson_update(request, pk):
     salesperson = get_object_or_404(Salesperson, pk=pk)
@@ -48,7 +35,37 @@ def salesperson_update(request, pk):
     return render(request, 'participation/salesperson_form.html',
                   {'form': form, 'page_title': '修改业务员'})
 
+def salesperson_disable(request):    return render(request, 'participation/base.html')
 
+
+
+
+
+def activity_list(request):
+    activities = Activity.objects.all().order_by('-id')     # 查全部活动
+    return render(request, 'participation/activity_list.html', {'activities': activities})   
+
+def activity_create(request):
+    if request.method=='POST':
+        form=ActivityForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request,'活动添加成功')
+            return redirect('participation:activity_list')
+    else:
+        form=ActivityForm()
+    return render(request,'participation/activity_form.html',{'form': form})
+
+def activity_delete(request, pk):
+    activity = get_object_or_404(Activity, pk=pk)
+    if request.method == 'POST':
+        try:
+            activity.delete()
+            messages.success(request, '活动已删除')
+        except ProtectedError:
+            messages.error(request, '该活动已有参与记录，无法删除')
+        return redirect('participation:activity_list')
+    return redirect('participation:activity_list')
 
 def activity_update(request, pk):
     activity = get_object_or_404(Activity, pk=pk)
@@ -64,7 +81,15 @@ def activity_update(request, pk):
                   {'form': form, 'page_title': '修改活动'})
 
 
-def salesperson_disable(request):    return render(request, 'participation/base.html')
+
+
+
+
+
+
+
+
+
 
 
 

@@ -9,6 +9,7 @@ urlpatterns = [
     path('salespersons/create/',  views.salesperson_create,  name='salesperson_create'),
     path('salespersons/import/', views.salesperson_import, name='salesperson_import'),
     path('activities/create/',    views.activity_create,     name='activity_create'),
+    path('activities/<int:pk>/delete/', views.activity_delete, name='activity_delete'),
     path('salespersons/disable/', views.salesperson_disable, name='salesperson_disable'),
     path('joins/',        views.join_list,   name='join_list'),
     path('joins/create/', views.join_create, name='join_create'),

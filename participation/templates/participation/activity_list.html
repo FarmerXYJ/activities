@@ -23,7 +23,14 @@
             <td>{{ activity.end_date }}</td>
             <td>{{ activity.relative_employee }}</td>
             <td>{{ activity.branch_company }}</td>
-            <td><a href="{% url 'participation:activity_update' activity.id %}">修改</a></td>
+            <td class="actions">
+                <a href="{% url 'participation:activity_update' activity.id %}" class="link-btn">修改</a>
+                <form method="post" action="{% url 'participation:activity_delete' activity.id %}"
+                    class="inline-form" onsubmit="return confirm('确定删除该活动吗？');">
+                    {% csrf_token %}
+                    <button type="submit" class="link-btn link-danger">删除</button>
+                </form>
+            </td>
         </tr>
         {% empty %}
         <tr><td colspan="8">暂无活动</td></tr>
